@@ -1,9 +1,10 @@
 {
   "name": "criterion-stremio",
-  "version": "1.2.0",
+  "version": "2.0.0",
   "private": true,
   "description": "Unofficial static Stremio catalog addon: popular Criterion Collection films.",
   "scripts": {
+    "update": "node scripts/update.js",
     "build": "node scripts/build.js",
     "serve": "npx --yes http-server docs -p 7000 --cors"
   },
