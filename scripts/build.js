@@ -47,11 +47,12 @@ function rng(seed) {
   };
 }
 
-// TMDB popularity is very skewed (a few films score 10x the rest); the square root keeps
-// favourites likely without letting them pin the front of the row every day.
+// Weight = popularity squared. Within the pool TMDB scores only span ~4-40, so weaker
+// weights make the row look random; squared keeps the first 20 mostly from today's top 50
+// (and the #1 film in it ~85% of days) while the order and the rest still change daily.
 const rand = rng(`criterion-${mixDate}`);
 const mix = pool
-  .map(f => ({ f, key: Math.pow(rand() || 1e-12, 1 / Math.sqrt(f.popularity)) }))
+  .map(f => ({ f, key: Math.pow(rand() || 1e-12, 1 / (f.popularity * f.popularity)) }))
   .sort((a, b) => b.key - a.key)
   .map(({ f }) => {
     const { popularity, ...meta } = f; // internal field, not part of the Stremio meta
