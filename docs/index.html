@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Criterion Collection for Stremio</title>
+<meta name="description" content="Unofficial Stremio catalog addon: popular films from the Criterion Collection.">
+<link rel="icon" href="logo.png">
+<style>
+  :root { --bg:#fff; --fg:#111; --muted:#666; --btn:#111; --btn-fg:#fff; --border:#ddd; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#111; --fg:#eee; --muted:#999; --btn:#eee; --btn-fg:#111; --border:#333; } }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui, sans-serif; }
+  main { max-width:560px; margin:0 auto; padding:48px 16px; text-align:center; }
+  img { width:96px; height:96px; }
+  h1 { font-size:1.6rem; margin:16px 0 8px; }
+  p { color:var(--muted); }
+  .btn { display:inline-block; margin:8px 4px; padding:12px 20px; border-radius:8px; background:var(--btn); color:var(--btn-fg); text-decoration:none; font-weight:600; }
+  .btn.alt { background:transparent; color:var(--fg); border:1px solid var(--border); }
+  code { display:block; margin-top:24px; padding:12px; border:1px solid var(--border); border-radius:8px; word-break:break-all; font-size:.85rem; }
+  small { display:block; margin-top:32px; color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <img src="logo.png" alt="">
+  <h1>Criterion Collection for Stremio</h1>
+  <p>100 popular films from the Criterion Collection as a row on your Stremio home screen, filterable by genre.</p>
+  <a class="btn" id="install" href="stremio://kendall-lang.github.io/criterion-stremio/manifest.json">Install in Stremio</a>
+  <a class="btn alt" id="web" href="https://web.stremio.com/#/addons?addon=https%3A%2F%2Fkendall-lang.github.io%2Fcriterion-stremio%2Fmanifest.json">Install on Stremio Web</a>
+  <code id="url">https://kendall-lang.github.io/criterion-stremio/manifest.json</code>
+  <small>Unofficial. Not affiliated with The Criterion Collection. Metadata and artwork via Cinemeta/IMDb.</small>
+</main>
+<script>
+  // Works from any host (forks, custom domains): derive the manifest URL from this page.
+  const m = new URL('manifest.json', location.href);
+  if (m.protocol === 'https:') {
+    document.getElementById('url').textContent = m.href;
+    document.getElementById('install').href = 'stremio://' + m.host + m.pathname;
+    document.getElementById('web').href = 'https://web.stremio.com/#/addons?addon=' + encodeURIComponent(m.href);
+  }
+</script>
+</body>
+</html>
