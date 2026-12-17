@@ -12,7 +12,11 @@ jobs:
   refresh:
     runs-on: ubuntu-latest
     steps:
+      # Check out the branch as it is now, not the commit the run was triggered on, so a
+      # manual run queued behind a scheduled one builds on that run's commit and can push.
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
